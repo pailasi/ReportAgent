@@ -1,0 +1,24 @@
+# 核心依赖
+anthropic>=0.18.0  # Claude API (用于图像理解)
+openai>=1.0.0      # OpenAI兼容API (DeepSeek使用)
+
+# 文档处理
+python-docx>=1.1.0
+PyPDF2>=3.0.0
+pdfplumber>=0.10.0
+python-docx-replace>=0.0.7
+
+# 图像处理
+Pillow>=10.0.0
+opencv-python>=4.8.0
+matplotlib>=3.7.0
+
+# 流程图生成
+graphviz>=0.20.0
+
+# OCR支持（可选，用于从截图提取文本）
+pytesseract>=0.3.10
+easyocr>=1.7.0
+
+# 工具库
+python-dotenv>=1.0.0
