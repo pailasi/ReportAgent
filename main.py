@@ -15,30 +15,30 @@ from src.modules import (
     ReportRenderer
 )
 from src.utils import scan_folder, setup_logger
-from src.config import ANTHROPIC_API_KEY, ANTHROPIC_BASE_URL, DEEPSEEK_API_KEY, DEEPSEEK_BASE_URL
+from src.config import DEEPSEEK_API_KEY, DEEPSEEK_BASE_URL, IMAGE_API_KEY, IMAGE_API_BASE_URL
 
 logger = setup_logger("Main")
 
 
 class ReportAgent:
-    """实验报告生成Agent（Claude用于图像，DeepSeek用于文本）"""
+    """实验报告生成Agent（DeepSeek文本 + 中转API图像）"""
 
     def __init__(
         self,
-        claude_api_key: Optional[str] = None,
-        claude_base_url: Optional[str] = None,
         deepseek_api_key: Optional[str] = None,
-        deepseek_base_url: Optional[str] = None
+        deepseek_base_url: Optional[str] = None,
+        image_api_key: Optional[str] = None,
+        image_api_base_url: Optional[str] = None
     ):
-        self.claude_api_key = claude_api_key or ANTHROPIC_API_KEY
-        self.claude_base_url = claude_base_url or ANTHROPIC_BASE_URL
         self.deepseek_api_key = deepseek_api_key or DEEPSEEK_API_KEY
         self.deepseek_base_url = deepseek_base_url or DEEPSEEK_BASE_URL
+        self.image_api_key = image_api_key or IMAGE_API_KEY
+        self.image_api_base_url = image_api_base_url or IMAGE_API_BASE_URL
 
         # 初始化所有模块
         self.template_parser = TemplateParser()
         self.guide_analyzer = GuideAnalyzer(self.deepseek_api_key, self.deepseek_base_url)
-        self.material_organizer = MaterialOrganizer(self.claude_api_key, self.claude_base_url)  # 使用Claude Vision
+        self.material_organizer = MaterialOrganizer(self.image_api_key, self.image_api_base_url)  # 使用中转API Vision
         self.content_generator = ContentGenerator(self.deepseek_api_key, self.deepseek_base_url)
         self.image_processor = ImageProcessor()
         self.report_renderer = ReportRenderer()
@@ -196,19 +196,19 @@ def main():
     )
 
     # API配置
-    parser.add_argument("--claude-api-key", type=str, help="Claude API Key（用于图像理解，可选）")
-    parser.add_argument("--claude-base-url", type=str, help="Claude API Base URL（支持中转API，可选）")
     parser.add_argument("--deepseek-api-key", type=str, help="DeepSeek API Key（用于文本生成，可选）")
     parser.add_argument("--deepseek-base-url", type=str, help="DeepSeek API Base URL（可选）")
+    parser.add_argument("--image-api-key", type=str, help="图像API Key（用于截图分析，可选）")
+    parser.add_argument("--image-api-base-url", type=str, help="图像API Base URL（可选）")
 
     args = parser.parse_args()
 
     # 创建Agent
     agent = ReportAgent(
-        claude_api_key=args.claude_api_key,
-        claude_base_url=args.claude_base_url,
         deepseek_api_key=args.deepseek_api_key,
-        deepseek_base_url=args.deepseek_base_url
+        deepseek_base_url=args.deepseek_base_url,
+        image_api_key=args.image_api_key,
+        image_api_base_url=args.image_api_base_url
     )
 
     try:

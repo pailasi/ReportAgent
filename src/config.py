@@ -18,10 +18,13 @@ OUTPUT_DIR.mkdir(exist_ok=True)
 TEMP_DIR.mkdir(exist_ok=True)
 
 # API配置
-ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")  # 用于图像相关功能（Vision API）
-ANTHROPIC_BASE_URL = os.getenv("ANTHROPIC_BASE_URL", "https://api.anthropic.com")  # 支持中转API
-DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY")    # 用于文本理解和生成
+# DeepSeek API（用于文本生成）
+DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY")
 DEEPSEEK_BASE_URL = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
+
+# 图像API（用于截图分析 - 使用中转API）
+IMAGE_API_KEY = os.getenv("IMAGE_API_KEY")
+IMAGE_API_BASE_URL = os.getenv("IMAGE_API_BASE_URL", "https://api.camel-hub.com/v1")
 
 # 支持的文件格式
 SUPPORTED_DOC_FORMATS = [".docx", ".pdf"]
